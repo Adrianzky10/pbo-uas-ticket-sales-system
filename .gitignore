@@ -1,4 +1,18 @@
-bin/
+
 out/
 .vscode/settings.json
+
+# VS Code
+.vscode/
+
+# Java build
+bin/
 *.class
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# macOS
+.DS_Store
