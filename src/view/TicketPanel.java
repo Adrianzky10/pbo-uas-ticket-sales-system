@@ -105,6 +105,17 @@ public class TicketPanel extends JPanel {
 
         table.getColumnModel().getColumn(0).setPreferredWidth(40);
 
+        table.getColumnModel().getColumn(2).setCellRenderer(new javax.swing.table.DefaultTableCellRenderer() {
+            java.text.NumberFormat formatter = java.text.NumberFormat.getNumberInstance(new java.util.Locale("id", "ID"));
+            @Override
+            protected void setValue(Object value) {
+                if (value instanceof Number) {
+                    value = formatter.format(value);
+                }
+                super.setValue(value);
+            }
+        });
+
         table.addMouseListener(new MouseAdapter() {
 
         @Override
@@ -186,7 +197,8 @@ public class TicketPanel extends JPanel {
 
         try {
 
-            double price = Double.parseDouble(priceText);
+            String cleanPriceText = priceText.replace(".", "").replace(",", "");
+            double price = Double.parseDouble(cleanPriceText);
             int stock = Integer.parseInt(stockText);
 
             if (price <= 0) {
@@ -264,7 +276,8 @@ public class TicketPanel extends JPanel {
 
         try {
 
-            double price = Double.parseDouble(priceText);
+            String cleanPriceText = priceText.replace(".", "").replace(",", "");
+            double price = Double.parseDouble(cleanPriceText);
             int stock = Integer.parseInt(stockText);
 
             if (price <= 0) {
@@ -356,7 +369,18 @@ public class TicketPanel extends JPanel {
 
         nameField.setText(tableModel.getValueAt(selectedRow, 1).toString());
 
-        priceField.setText(tableModel.getValueAt(selectedRow, 2).toString());
+        Object priceObj = tableModel.getValueAt(selectedRow, 2);
+        if (priceObj instanceof Double) {
+            double p = (Double) priceObj;
+            if (p == (long) p) {
+                java.text.NumberFormat formatter = java.text.NumberFormat.getNumberInstance(new java.util.Locale("id", "ID"));
+                priceField.setText(formatter.format(p));
+            } else {
+                priceField.setText(String.valueOf(p));
+            }
+        } else {
+            priceField.setText(priceObj.toString());
+        }
 
         stockField.setText(tableModel.getValueAt(selectedRow, 3).toString());
 

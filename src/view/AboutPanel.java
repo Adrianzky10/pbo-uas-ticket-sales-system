@@ -2,6 +2,7 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.Image;
 
 import javax.swing.ImageIcon;
@@ -13,41 +14,49 @@ public class AboutPanel extends JPanel {
 
     public AboutPanel() {
 
-    setLayout(new BorderLayout());
+        setLayout(new BorderLayout());
 
-    JLabel titleLabel = new JLabel("ABOUT US", SwingConstants.CENTER);
-    titleLabel.setFont(new Font("Arial", Font.BOLD, 22));
+        JLabel titleLabel = new JLabel("ABOUT US", SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 22));
 
-    add(titleLabel, BorderLayout.NORTH);
+        add(titleLabel, BorderLayout.NORTH);
 
-    ImageIcon icon = new ImageIcon(
-            getClass().getResource("/assets/group.jpg"));
+        JPanel memberPanel = new JPanel(new GridLayout(1, 2, 20, 0));
 
-            System.out.println(icon.getIconWidth());
-System.out.println(icon.getIconHeight());
+        memberPanel.add(createMemberPanel(
+                "/assets/adrian.jpeg",
+                "I Kadek Adrian Dwi Suwahyu",
+                "250030542"));
 
-    Image image = icon.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
+        memberPanel.add(createMemberPanel(
+                "/assets/candra.jpeg",
+                "I Putu Candra Pradipta",
+                "250030543"));
 
-    JLabel imageLabel = new JLabel(new ImageIcon(image));
-    imageLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        add(memberPanel, BorderLayout.CENTER);
+    }
 
-    JLabel infoLabel = new JLabel(
-            "<html><center>"
-                    + "Nama : I Kadek Adrian Dwi Suwahyu<br>"
-                    + "NIM : 250030542<br><br>"
+    private JPanel createMemberPanel(String imagePath, String name, String nim) {
 
-                    + "Nama : I Putu Candra Pradipta<br>"
-                    + "NIM : 250030543"
-                    + "</center></html>",
-            SwingConstants.CENTER);
+        JPanel panel = new JPanel(new BorderLayout());
 
-    JPanel centerPanel = new JPanel();
-    centerPanel.setLayout(new BorderLayout());
+        ImageIcon icon = new ImageIcon(getClass().getResource(imagePath));
 
-    centerPanel.add(imageLabel, BorderLayout.NORTH);
-    centerPanel.add(infoLabel, BorderLayout.CENTER);
+        Image image = icon.getImage().getScaledInstance(180, 180, Image.SCALE_SMOOTH);
 
-    add(centerPanel, BorderLayout.CENTER);
-}
+        JLabel imageLabel = new JLabel(new ImageIcon(image));
+        imageLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
+        JLabel infoLabel = new JLabel(
+                "<html><center>"
+                        + "Nama : " + name + "<br>"
+                        + "NIM : " + nim
+                        + "</center></html>",
+                SwingConstants.CENTER);
+
+        panel.add(imageLabel, BorderLayout.CENTER);
+        panel.add(infoLabel, BorderLayout.SOUTH);
+
+        return panel;
+    }
 }

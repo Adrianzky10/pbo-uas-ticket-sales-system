@@ -116,9 +116,10 @@ public class TransactionPanel extends JPanel {
             if (success) {
 
                 transactionDAO.updateStock(selectedTicket.getId(), quantity);
+                java.text.NumberFormat formatNumber = java.text.NumberFormat.getNumberInstance(new java.util.Locale("id", "ID"));
                 JOptionPane.showMessageDialog(
                         this,
-                        "Transaksi berhasil.\nTotal pembayaran : Rp " + totalPrice
+                        "Transaksi berhasil.\nTotal pembayaran : Rp " + formatNumber.format(totalPrice)
                 );
 
                 resetForm();

@@ -51,7 +51,8 @@ public class Ticket {
 
     @Override
     public String toString() {
-        return ticketName;
+        java.text.NumberFormat formatNumber = java.text.NumberFormat.getNumberInstance(new java.util.Locale("id", "ID"));
+        return ticketName + " - Rp " + formatNumber.format(price);
     }
 
 }
